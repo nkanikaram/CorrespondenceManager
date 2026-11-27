@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.6578810">
+  <PropertyGroup>
+	<StartupCommand>npx --yes http-server . -p 5500</StartupCommand>
+	<BuildCommand>echo No build step for the static TestPortal.</BuildCommand>
+	<ShouldRunNpmInstall>false</ShouldRunNpmInstall>
+  </PropertyGroup>
+</Project>
