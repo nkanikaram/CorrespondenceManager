@@ -11,18 +11,24 @@ const apiScope = "api://a4109042-e830-4cf9-ad4a-3ea2ecc0073d/access_as_user";
 const apiBase = "https://as-ecco-agerdzhnf4h4bua0.centralus-01.azurewebsites.net";
 const output = document.getElementById("output");
 const msalInstance = new msal.PublicClientApplication(msalConfig);
+const ready = msalInstance.initialize()
+  .then(() => msalInstance.handleRedirectPromise())
+  .catch(err => {
+    output.textContent = `Sign-in error: ${err.message}`;
+  });
 
-msalInstance.handleRedirectPromise().catch(err => {
-  output.textContent = `Sign-in error: ${err.message}`;
-});
-
-document.getElementById("signin").onclick = () =>
+document.getElementById("signin").onclick = async () => {
+  await ready;
   msalInstance.loginRedirect({ scopes: [apiScope] });
+};
 
-document.getElementById("signout").onclick = () =>
+document.getElementById("signout").onclick = async () => {
+  await ready;
   msalInstance.logoutRedirect();
+};
 
 document.getElementById("callApi").onclick = async () => {
+  await ready;
   const account = msalInstance.getAllAccounts()[0];
   if (!account) {
     output.textContent = "Sign in first.";
