@@ -76,7 +76,7 @@ builder.Services.AddCors(options =>
     {
         // Allow common local dev ports for the React front-end (5173, 5174) and CRA default (3000).
         // Add additional localhost ports here if your dev server uses a different port.
-        "https://polite-forest-05baf2c10.4.azurestaticapps.net"
+        policy.WithOrigins("http://localhost:5173", "http://localhost:5174", "http://localhost:3000", "https://polite-forest-05baf2c10.4.azurestaticapps.net")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
